@@ -64,20 +64,20 @@ Academic departments coordinating large undergraduate cohorts across daily codin
 
 ```mermaid
 graph TD
-    subgraph Client ["React 19 + Vite 6 + Monaco IDE (`src/App.tsx` · 20 Modules)"]
+    subgraph Client ["React 19 + Vite 6 + Monaco IDE (src/App.tsx · 20 Modules)"]
         Views["Academic, Industry & Placement Views"]
         SandboxUI["Monaco Coding Assessment UI & Proctoring Telemetry"]
-        SW["PWA Service Worker & VAPID Web Push (`public/sw.js`)"]
+        SW["PWA Service Worker & VAPID Web Push (public/sw.js)"]
     end
 
-    subgraph Backend ["Express 4 Server (`server.ts` · 219 Routes) + Vercel Adapter (`api/index.ts`)"]
-        Auth["JWT + `bcryptjs` + `zod` + Rate Limiter + Compression"]
-        Sandbox["`codingSandboxService.ts` (`c`, `cpp`, `java`, `python`)"]
-        Services["Core Services (`dbBackup`, `email`, `hrReport`, `push`, `sentry`, `studentDirectory`, `telegram`)"]
+    subgraph Backend ["Express 4 Server (server.ts · 219 Routes) + Vercel Adapter (api/index.ts)"]
+        Auth["JWT + bcryptjs + zod + Rate Limiter + Compression"]
+        Sandbox["codingSandboxService.ts (c, cpp, java, python)"]
+        Services["Core Services (dbBackup, email, hrReport, push, sentry, studentDirectory, telegram)"]
     end
 
     subgraph DataAndExt ["Persistence & External Integrations"]
-        PG[("Supabase PostgreSQL (`db.ts` — 51 Tables · Port 6543 Pooler)")]
+        PG[("Supabase PostgreSQL (db.ts — 51 Tables · Port 6543 Pooler)")]
         ExtAPIs["LeetCode GraphQL, GitHub REST, Telegram Bot API, Brevo Pool, Cloudinary CDN, Sentry"]
     end
 
@@ -100,7 +100,7 @@ graph TD
 
 ```mermaid
 flowchart LR
-    Boot["1. Server Boot (`server.ts` + 51 PG Tables)"] --> Sync["2. LeetCode / GitHub Sync & Snapshots"]
+    Boot["1. Server Boot (server.ts + 51 PG Tables)"] --> Sync["2. LeetCode / GitHub Sync & Snapshots"]
     Sync --> Assess["3. Academic Tasks & Sandboxed Coding Tests"]
     Assess --> Notify["4. Telegram Briefs, Brevo OTP, Web Push & HR Reports"]
 ```
